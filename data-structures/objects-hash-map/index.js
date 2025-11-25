@@ -1,11 +1,3 @@
-const currencyUnits = {
-  PENNY: 0.01,
-  NICKEL: 0.05,
-  DIME: 0.1,
-  QUARTER: 0.25,
-  ONE: 1,
-  FIVE: 5,
-  TEN: 10,
-  TWENTY: 20,
-  "ONE HUNDRED": 100,
-};
+// This file is now empty. Individual examples have been moved to separate .js files within this directory.
+// For example:
+// import { currencyUnits } from './cash-register-currency-units.js';

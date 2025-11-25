@@ -1,11 +1,3 @@
-let cid = [
-  ["PENNY", 1.01],
-  ["NICKEL", 2.05],
-  ["DIME", 3.1],
-  ["QUARTER", 4.25],
-  ["ONE", 90],
-  ["FIVE", 55],
-  ["TEN", 20],
-  ["TWENTY", 60],
-  ["ONE HUNDRED", 100],
-];
+// This file is now empty. Individual examples have been moved to separate .js files within this directory.
+// For example:
+// import { cid } from './cash-register-cid.js';
