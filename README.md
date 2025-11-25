@@ -2,6 +2,8 @@
 
 This repository serves as a workbook for practicing and showcasing solutions to the FreeCodeCamp Data Structures and Algorithms certification projects.
 
+FreeCodeCamp Profile: [https://www.freecodecamp.org/paulserban](https://www.freecodecamp.org/paulserban)
+
 ## Structure
 
 This repository contains:
