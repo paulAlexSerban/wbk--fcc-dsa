@@ -1,12 +1,81 @@
-// Project Example (RPG Creature Search App):
-// The `rpg-creature-search-app-project` uses `fetch` to retrieve creature data
-// from an external API. The `fetch` call returns a Promise, which is then handled
-// using `.then()` to process the successful response (parse JSON, display data)
-// and `.catch()` to handle any errors during the network request or data processing.
+// --- Basic Example: Simple Fetch Request ---
+// Concept: A straightforward `fetch` call to retrieve data from a public API, demonstrating `.then()` for success.
 
-function fetchCreatureData(query) {
-  // In a real application, replace this with the actual API endpoint
-  // For demonstration, we'll simulate an API call
+function fetchUserDataBasic(userId) {
+    const URL = `https://jsonplaceholder.typicode.com/users/${userId}`;
+    return fetch(URL)
+        .then(response => response.json())
+        .then(data => {
+            console.log(`Basic - Fetched user ${userId}:`, data.name);
+            return data;
+        })
+        .catch(error => console.error(`Basic - Error fetching user ${userId}:`, error));
+}
+// Example usage:
+// fetchUserDataBasic(1); // Fetches user with ID 1
+// fetchUserDataBasic(999); // Will likely catch an error in console
+
+
+// --- Intermediary Example: Chaining Promises with Error Handling ---
+// Concept: Demonstrates sequencing multiple asynchronous operations and robust error handling using `.catch()`.
+
+function fetchUserAndPostsIntermediary(userId) {
+    const userURL = `https://jsonplaceholder.typicode.com/users/${userId}`;
+    const postsURL = `https://jsonplaceholder.typicode.com/posts?userId=${userId}`;
+
+    return fetch(userURL)
+        .then(response => {
+            if (!response.ok) throw new Error(`User ${userId} not found`);
+            return response.json();
+        })
+        .then(user => {
+            console.log(`Intermediary - Found user: ${user.name}`);
+            return fetch(postsURL)
+                .then(response => {
+                    if (!response.ok) throw new Error(`Posts for user ${userId} not found`);
+                    return response.json();
+                })
+                .then(posts => {
+                    console.log(`Intermediary - User ${user.name} has ${posts.length} posts.`);
+                    return { user, posts };
+                });
+        })
+        .catch(error => console.error(`Intermediary - Error fetching user or posts:`, error.message));
+}
+// Example usage:
+// fetchUserAndPostsIntermediary(2);
+// fetchUserAndPostsIntermediary(999); // Will catch an error
+
+
+// --- Advanced Example: Using `async/await` with `Promise.all` ---
+// Concept: Modern asynchronous JavaScript using `async/await` for cleaner syntax, combined with `Promise.all` for concurrent requests.
+
+async function fetchMultipleResourcesAdvanced(resourceIds) {
+    try {
+        const fetchPromises = resourceIds.map(id =>
+            fetch(`https://jsonplaceholder.typicode.com/todos/${id}`)
+                .then(response => {
+                    if (!response.ok) throw new Error(`Todo ${id} not found`);
+                    return response.json();
+                })
+        );
+        const todos = await Promise.all(fetchPromises);
+        console.log("Advanced - Fetched todos concurrently:", todos.map(todo => todo.title));
+        return todos;
+    } catch (error) {
+        console.error("Advanced - Error fetching multiple todos:", error.message);
+        throw error;
+    }
+}
+// Example usage:
+// fetchMultipleResourcesAdvanced([1, 2, 3]);
+// fetchMultipleResourcesAdvanced([1, 999, 3]); // Will catch an error due to 999
+
+
+// --- Original Project Example (RPG Creature Search App) ---
+// This is kept for context from the initial project analysis.
+
+function fetchCreatureDataProject(query) {
   const MOCK_API_URL = `https://rpg-creature-api.freecodecamp.rocks/api/creature/${query.toLowerCase()}`;
 
   return fetch(MOCK_API_URL)
@@ -17,19 +86,14 @@ function fetchCreatureData(query) {
       return response.json();
     })
     .then((data) => {
-      console.log("Fetched creature data:", data);
+      console.log("Project - Fetched creature data:", data);
       return data;
     })
     .catch((error) => {
-      console.error("Search error:", error);
-      throw error; // Re-throw to propagate the error
+      console.error("Project - Search error:", error.message);
+      throw error;
     });
 }
-
 // Example usage:
-// fetchCreatureData("pyrolynnx")
-//   .then(creature => console.log("Displaying creature:", creature.name))
-//   .catch(error => console.log("Failed to fetch creature."));
-
-// fetchCreatureData("nonexistent")
-//   .catch(error => console.log("Caught error for 'nonexistent' creature: " + error.message));
+// fetchCreatureDataProject("pyrolynnx");
+// fetchCreatureDataProject("nonexistent");
