@@ -15,5 +15,3 @@ This directory is intended for implementations and practice problems related to 
 -   `algorithms/sorting/`
 -   `algorithms/searching/`
 -   `algorithms/graph-traversal/`
-
-Feel free to organize further as needed.

@@ -15,5 +15,3 @@ This directory is intended for implementations and practice problems related to 
 -   `data-structures/queue/`
 -   `data-structures/stack/`
 -   `data-structures/graph/`
-
-Feel free to organize further as needed.

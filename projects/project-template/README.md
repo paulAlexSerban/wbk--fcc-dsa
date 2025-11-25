@@ -27,5 +27,3 @@ projects/
     ├── test.js
     └── README.md
 ```
-
-Good luck with your projects!
