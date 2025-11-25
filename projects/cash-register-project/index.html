@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cash Register</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Cash Register</h1>
+
+      <div class="display-section">
+        <div class="display-row">
+          <span class="label">Item Price:</span>
+          <span class="value" id="price-display">$19.50</span>
+        </div>
+        <div class="display-row">
+          <span class="label">Cash in Drawer:</span>
+          <span class="value" id="cid-total">$335.41</span>
+        </div>
+      </div>
+
+      <div class="input-section">
+        <label for="cash">Cash from Customer:</label>
+        <input
+          type="number"
+          id="cash"
+          placeholder="Enter cash amount"
+          step="0.01"
+          min="0"
+        />
+      </div>
+
+      <button id="purchase-btn">Purchase</button>
+
+      <div id="change-due"></div>
+    </div>
+
+    <script async defer src="script.js"></script>
+  </body>
+</html>
