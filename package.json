@@ -1,0 +1,8 @@
+{
+  "name": "wbk--fcc-dsa",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/paulAlexSerban/wbk--fcc-dsa.git",
+  "author": "paulAlexSerban <paul.alex.serban@gmail.com>",
+  "license": "MIT"
+}
