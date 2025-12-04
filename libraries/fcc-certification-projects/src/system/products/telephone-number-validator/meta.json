@@ -1,0 +1,20 @@
+{
+  "group": "system",
+  "category": "products",
+  "component": "telephone-number-validator",
+  "name": "Telephone Number Validator",
+  "version": "1.0.0",
+  "description": "FreeCodeCamp Data Structures and Algorithms Telephone Number Validator Project",
+  "author": {
+    "name": "Paul Serban",
+    "email": "paul.alex.serban@gmail.com"
+  },
+  "keywords": ["page", "template", "base"],
+  "variations": [
+    {
+      "slug": "telephone-number-validator",
+      "name": "Telephone Number Validator",
+      "description": "FreeCodeCamp Data Structures and Algorithms Telephone Number Validator Project"
+    }
+  ]
+}

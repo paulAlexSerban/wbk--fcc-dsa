@@ -1,0 +1,39 @@
+{
+    "name": "fcc-certification-projects",
+    "version": "0.0.0",
+    "description": "",
+    "scripts": {
+        "start": "serve dist",
+        "sync:assets": "rsync -av --delete --exclude=.DS_Store --exclude=*.scss --exclude=*.js --exclude=*.html ../../assets/media/dist/ ./assets/",
+        "develop": "export NODE_ENV=development && webpack --config build/webpack.dev.js --watch --progress --stats-children",
+        "build": "export NODE_ENV=development && webpack --config build/webpack.dev.js",
+        "build:prod": "export NODE_ENV=production && webpack --config build/webpack.prod.js",
+        "package": "bash scripts/package.bash",
+        "test": "echo \"Error: no test specified in custom/handlebars/package.json\""
+    },
+    "dependencies": {
+        "@babel/core": "^7.26.10",
+        "@babel/plugin-proposal-class-properties": "^7.18.6",
+        "@babel/preset-env": "^7.20.2",
+        "ansi-html-community": "^0.0.8",
+        "babel-loader": "^10.0.0",
+        "copy-webpack-plugin": "^13.0.0",
+        "css-loader": "^7.1.2",
+        "dotenv": "^17.2.3",
+        "eslint-plugin-import": "^2.27.5",
+        "eslint-webpack-plugin": "^5.0.2",
+        "glob": "^13.0.0",
+        "handlebars": "^4.7.8",
+        "handlebars-loader": "^1.7.3",
+        "html-entities": "^2.3.3",
+        "html-webpack-plugin": "^5.5.0",
+        "mini-css-extract-plugin": "^2.7.2",
+        "sass": "^1.93.2",
+        "sass-loader": "^16.0.5",
+        "serve": "^14.2.4",
+        "source-map-loader": "^5.0.0",
+        "style-loader": "^4.0.0",
+        "webpack": "^5.84.1",
+        "webpack-cli": "^6.0.1"
+    }
+}

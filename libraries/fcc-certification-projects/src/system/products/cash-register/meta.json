@@ -1,0 +1,20 @@
+{
+  "group": "system",
+  "category": "products",
+  "component": "cash-register",
+  "name": "Cash Register",
+  "version": "1.0.0",
+  "description": "FreeCodeCamp Data Structures and Algorithms Cash Register Project",
+  "author": {
+    "name": "Paul Serban",
+    "email": "paul.alex.serban@gmail.com"
+  },
+  "keywords": ["page", "template", "base"],
+  "variations": [
+    {
+      "slug": "cash-register",
+      "name": "Cash Register",
+      "description": "FreeCodeCamp Data Structures and Algorithms Cash Register Project"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "group": "system",
+  "category": "products",
+  "component": "rpg-creature-search-app",
+  "name": "RPG Creature Search App",
+  "version": "1.0.0",
+  "description": "FreeCodeCamp Data Structures and Algorithms RPG Creature Search App Project",
+  "author": {
+    "name": "Paul Serban",
+    "email": "paul.alex.serban@gmail.com"
+  },
+  "keywords": ["page", "template", "base"],
+  "variations": [
+    {
+      "slug": "rpg-creature-search-app",
+      "name": "RPG Creature Search App",
+      "description": "FreeCodeCamp Data Structures and Algorithms RPG Creature Search App Project"
+    }
+  ]
+}

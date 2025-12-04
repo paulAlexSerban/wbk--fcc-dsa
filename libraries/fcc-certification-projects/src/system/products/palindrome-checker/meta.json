@@ -1,0 +1,20 @@
+{
+  "group": "system",
+  "category": "products",
+  "component": "palindrome-checker",
+  "name": "Palindrome Checker",
+  "version": "1.0.0",
+  "description": "FreeCodeCamp Data Structures and Algorithms Palindrome Checker Project",
+  "author": {
+    "name": "Paul Serban",
+    "email": "paul.alex.serban@gmail.com"
+  },
+  "keywords": ["page", "template", "base"],
+  "variations": [
+    {
+      "slug": "palindrome-checker",
+      "name": "Palindrome Checker",
+      "description": "FreeCodeCamp Data Structures and Algorithms Palindrome Checker Project"
+    }
+  ]
+}

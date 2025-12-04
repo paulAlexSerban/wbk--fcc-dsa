@@ -1,0 +1,20 @@
+{
+  "group": "system",
+  "category": "products",
+  "component": "roman-numeral-converter",
+  "name": "Roman Numeral Converter",
+  "version": "1.0.0",
+  "description": "FreeCodeCamp Data Structures and Algorithms Roman Numeral Converter Project",
+  "author": {
+    "name": "Paul Serban",
+    "email": "paul.alex.serban@gmail.com"
+  },
+  "keywords": ["page", "template", "base"],
+  "variations": [
+    {
+      "slug": "roman-numeral-converter",
+      "name": "Roman Numeral Converter",
+      "description": "FreeCodeCamp Data Structures and Algorithms Roman Numeral Converter Project"
+    }
+  ]
+}
