@@ -1,112 +1,144 @@
-const utils = require('./utils');
+const utils = require("./utils");
 
 // Function to generate the HTML for a single component
-const generateComponentHTML = (baseUrl, dir, groupName, categoryName, component) => {
-    return component.variations
-        .map(
-            (variation) => `
+const generateComponentHTML = (
+  baseUrl,
+  dir,
+  groupName,
+  categoryName,
+  component
+) => {
+  return component.variations
+    .map(
+      (variation) => `
                             <li>
                                 <a href="${baseUrl}/${dir}/${groupName}/${categoryName}/${component.component}/${variation.slug}.html">${variation.name}</a>
                             </li>
           `
-        )
-        .join('');
+    )
+    .join("");
 };
 
 // Function to generate the HTML for a category
 const generateCategoryHTML = (baseUrl, dir, groupName, categoryContent) => {
-    return Object.entries(categoryContent)
-        .map(
-            ([categoryName, components]) => `
+  return Object.entries(categoryContent)
+    .map(
+      ([categoryName, components]) => `
                     <details open class='col-6'>
-                        <summary><h4>${utils.capitalize(categoryName)}</h4></summary>
+                        <summary><h4>${utils.capitalize(
+                          categoryName
+                        )}</h4></summary>
                         <ul>
                             ${components
-                                .map((component) => {
-                                    if (!component.hide) {
-                                        return generateComponentHTML(baseUrl, dir, groupName, categoryName, component);
-                                    }
-                                })
-                                .join('')}
+                              .map((component) => {
+                                if (!component.hide) {
+                                  return generateComponentHTML(
+                                    baseUrl,
+                                    dir,
+                                    groupName,
+                                    categoryName,
+                                    component
+                                  );
+                                }
+                              })
+                              .join("")}
                         </ul>
                     </details>
 `
-        )
-        .join('');
+    )
+    .join("");
 };
 
 // Function to generate the HTML for a group
 const generateGroupHTML = (baseUrl, dir, groupContent) => {
-    // // filter group content but maintain object format
-    // const filteredGroupContent = Object.entries(groupContent).reduce((acc, [groupName, categories]) => {
-    //     const filteredCategories = Object.entries(categories).reduce((acc, [categoryName, components]) => {
-    //         const filteredComponents = components.filter((component) => !component.hide);
-    //         if (filteredComponents.length) {
-    //             acc[categoryName] = filteredComponents;
-    //         }
-    //         return acc;
-    //     }, {});
-    //     if (Object.keys(filteredCategories).length) {
-    //         acc[groupName] = filteredCategories;
-    //     }
-    //     return acc;
-    // }, {});
+  // // filter group content but maintain object format
+  // const filteredGroupContent = Object.entries(groupContent).reduce((acc, [groupName, categories]) => {
+  //     const filteredCategories = Object.entries(categories).reduce((acc, [categoryName, components]) => {
+  //         const filteredComponents = components.filter((component) => !component.hide);
+  //         if (filteredComponents.length) {
+  //             acc[categoryName] = filteredComponents;
+  //         }
+  //         return acc;
+  //     }, {});
+  //     if (Object.keys(filteredCategories).length) {
+  //         acc[groupName] = filteredCategories;
+  //     }
+  //     return acc;
+  // }, {});
 
-    return Object.entries(groupContent)
-        .map(
-            ([groupName, categories]) => `
+  return Object.entries(groupContent)
+    .map(
+      ([groupName, categories]) => `
                 <details open class='col-sm-12 col-lg-6 border border-secondary'>
                     <summary><h3>${utils.capitalize(groupName)}</h3></summary>
                     <ul class='row'>
-                        ${generateCategoryHTML(baseUrl, dir, groupName, categories)}
+                        ${generateCategoryHTML(
+                          baseUrl,
+                          dir,
+                          groupName,
+                          categories
+                        )}
                     </ul>
                 </details>
 `
-        )
-        .join('');
+    )
+    .join("");
 };
 
 // Function to generate the HTML for a library
 const generateLibraryHTML = (library, baseUrl) => {
-    // filter library content but maintain object format
-    const filteredLibrary = Object.entries(library).reduce((acc, [dir, groups]) => {
-        const filteredGroups = Object.entries(groups).reduce((acc, [groupName, categories]) => {
-            const filteredCategories = Object.entries(categories).reduce((acc, [categoryName, components]) => {
-                const filteredComponents = components.filter((component) => !component.hide);
-                if (filteredComponents.length) {
-                    acc[categoryName] = filteredComponents;
-                }
-                return acc;
-            }, {});
-            if (Object.keys(filteredCategories).length) {
-                acc[groupName] = filteredCategories;
-            }
-            return acc;
-        }, {});
-        if (Object.keys(filteredGroups).length) {
-            acc[dir] = filteredGroups;
-        }
-        return acc;
-    }, {});
-    return Object.entries(filteredLibrary)
-        .map(
-            ([dir, groups], idx) => `
+  // filter library content but maintain object format
+  const filteredLibrary = Object.entries(library).reduce(
+    (acc, [dir, groups]) => {
+      const filteredGroups = Object.entries(groups).reduce(
+        (acc, [groupName, categories]) => {
+          const filteredCategories = Object.entries(categories).reduce(
+            (acc, [categoryName, components]) => {
+              const filteredComponents = components.filter(
+                (component) => !component.hide
+              );
+              if (filteredComponents.length) {
+                acc[categoryName] = filteredComponents;
+              }
+              return acc;
+            },
+            {}
+          );
+          if (Object.keys(filteredCategories).length) {
+            acc[groupName] = filteredCategories;
+          }
+          return acc;
+        },
+        {}
+      );
+      if (Object.keys(filteredGroups).length) {
+        acc[dir] = filteredGroups;
+      }
+      return acc;
+    },
+    {}
+  );
+  return Object.entries(filteredLibrary)
+    .map(
+      ([dir, groups], idx) => `
             <section class='container'>
-                <h2 class="px-2 row bg-secondary text-light">${utils.capitalize(dir)}</h2>
+                <h2 class="px-2 row bg-secondary text-light">${utils.capitalize(
+                  dir
+                )}</h2>
                 <ul class="px-2 row">
                     ${generateGroupHTML(baseUrl, dir, groups)}
                 </ul>
             </section>
         `
-        )
-        .join('');
+    )
+    .join("");
 };
 
 const headHTML = `
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Workbook | Frontend Playground</title>
+        <title>Workbook | FreeCodeCamp - Data Structures & Algorithms (DSA)</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <style>
             summary {
@@ -118,7 +150,11 @@ const headHTML = `
 
 const headerHTML = `
         <header class="row">
-            <h1 class="col display-2">Workbook | Frontend Playground</h1>
+            <h1 class="col display-2">
+                <span>Workbook | FreeCodeCamp </span>
+                <br/>
+                <small>Data Structures & Algorithms (DSA)</small>
+            </h1>
         </header>
 `;
 
@@ -142,11 +178,11 @@ const footerHTML = `
 `;
 
 module.exports = {
-    headHTML,
-    headerHTML,
-    footerHTML,
-    generateComponentHTML,
-    generateCategoryHTML,
-    generateGroupHTML,
-    generateLibraryHTML,
+  headHTML,
+  headerHTML,
+  footerHTML,
+  generateComponentHTML,
+  generateCategoryHTML,
+  generateGroupHTML,
+  generateLibraryHTML,
 };

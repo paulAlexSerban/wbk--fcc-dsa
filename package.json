@@ -1,8 +1,41 @@
 {
   "name": "wbk--fcc-dsa",
-  "version": "1.0.0",
-  "main": "index.js",
-  "repository": "https://github.com/paulAlexSerban/wbk--fcc-dsa.git",
-  "author": "paulAlexSerban <paul.alex.serban@gmail.com>",
-  "license": "MIT"
+  "version": "0.0.1",
+  "type": "module",
+  "description": "",
+  "author": "Paul Serban <paul.alex.serban@gmail.com>",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "///// INSTALLATION SCRIPTS /////": "",
+    "install:all": "yarn install:fcc-certification-projects && yarn install:dashboard",
+    "install:dashboard": "cd dashboard && yarn || echo '⚠️  Dashboard not initialized'",
+    "install:fcc-certification-projects": "cd libraries/fcc-certification-projects && pwd && yarn || echo '⚠️  Hello Library not initialized'",
+    "///// LIBRARY-SPECIFIC BUILD SCRIPTS /////": "",
+    "build:all": "yarn build:fcc-certification-projects",
+    "build:fcc-certification-projects": "cd libraries/fcc-certification-projects && yarn build:prod || echo '⚠️  Hello Library build failed'",
+    "build:dashboard": "cd dashboard && yarn build || echo '⚠️  Dashboard build failed'",
+    "///// DASHBOARD /////": "",
+    "dev:dashboard": "cd dashboard && yarn develop",
+    "///// PACKAGE LIBRARIES /////": "",
+    "package:all": "yarn package:fcc-certification-projects",
+    "package:fcc-certification-projects": "cd libraries/fcc-certification-projects && yarn package || echo '⚠️  Hello Library packaging failed'",
+    "///// UTILITY SCRIPTS /////": "",
+    "clean:all": "yarn clean:builds && yarn clean:node-modules && yarn clean:caches",
+    "clean:builds": "find libraries -name 'dist' -o -name 'build' -o -name '_site' -o -name 'public' | xargs rm -rf",
+    "clean:node-modules": "find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +",
+    "clean:caches": "find . -name '.cache' -o -name '.next' | xargs rm -rf",
+    "start": "serve package/libraries"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/paulAlexSerban/tpl--frontend-playground.git"
+  },
+  "bugs": {
+    "url": "https://github.com/paulAlexSerban/tpl--frontend-playground/issues"
+  },
+  "homepage": "https://paulalexserban.github.io/tpl--frontend-playground/",
+  "dependencies": {
+    "serve": "^14.2.5"
+  }
 }
